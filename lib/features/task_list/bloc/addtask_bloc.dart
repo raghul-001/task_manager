@@ -46,6 +46,7 @@ class AddNewTaskBloc extends Cubit<AddNewTaskState> {
         })
         .catchError((e) {
           isAdding.value = false;
+          debugPrint('error $e');
         });
   }
 
@@ -69,6 +70,7 @@ class AddNewTaskBloc extends Cubit<AddNewTaskState> {
         })
         .catchError((e) {
           isAdding.value = false;
+          debugPrint(' edit error $e');
         });
   }
 }

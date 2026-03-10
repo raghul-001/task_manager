@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task_manager/core/constatnt.dart';
 import 'package:task_manager/core/network/network.dart';
@@ -28,7 +29,9 @@ class TaskListBloc extends Cubit<TaskListState> {
           isLoading = false;
           emit(TaskListSucess());
         })
-        .catchError((e) {});
+        .catchError((e) {
+          debugPrint('get list error $e');
+        });
   }
 
   Future<void> markAsCompleted(String taskId, int index) async {
@@ -47,7 +50,8 @@ class TaskListBloc extends Cubit<TaskListState> {
           emit(TaskListSucess());
         })
         .catchError((e) {
-          emit(TaskListSucess());
+          debugPrint('markAsCompleted error $e');
+          emit(TaskListFailure());
         });
   }
 
@@ -59,7 +63,8 @@ class TaskListBloc extends Cubit<TaskListState> {
           emit(TaskListSucess());
         })
         .catchError((e) {
-          emit(TaskListSucess());
+          debugPrint('delete error $e');
+          emit(TaskListFailure());
         });
   }
 }

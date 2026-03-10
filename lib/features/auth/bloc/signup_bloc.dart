@@ -73,10 +73,13 @@ class SignupBloc extends Cubit<SignupState> {
     } on FirebaseAuthException catch (e) {
       if (e.code == 'email-already-in-use') {
         siguperr = 'Email is already in use';
+        Fluttertoast.showToast(msg: siguperr);
       } else if (e.code == 'weak-password') {
         siguperr = 'Password is too weak';
+        Fluttertoast.showToast(msg: siguperr);
       } else {
-        siguperr = e.message.toString();
+        siguperr = e.message?.toString() ?? 'An error occurred';
+        Fluttertoast.showToast(msg: siguperr);
       }
       print('ddddddd her ${e.toString()}');
       isRegistering.value = false;

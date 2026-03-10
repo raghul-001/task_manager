@@ -56,9 +56,23 @@ class LoginBloc extends Cubit<LoginState> {
       }
       islogin.value = false;
       emit(LoginSucess());
+    } on FirebaseAuthException catch (e) {
+      islogin.value = false;
+
+      // Check for specific error code
+      if (e.code == 'invalid-credential') {
+        Fluttertoast.showToast(msg: 'Invalid credentials, please try again');
+      } else if (e.code == 'user-not-found') {
+        Fluttertoast.showToast(msg: 'User not found');
+      } else if (e.code == 'wrong-password') {
+        Fluttertoast.showToast(msg: 'Incorrect password');
+      } else {
+        Fluttertoast.showToast(msg: e.message ?? 'An error occurred');
+      }
+
+      debugPrint('firebase error: $e');
     } catch (e) {
       islogin.value = false;
-      Fluttertoast.showToast(msg: e.toString());
       debugPrint('firebase error: $e');
     }
   }
